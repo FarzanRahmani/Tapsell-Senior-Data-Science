@@ -1,0 +1,409 @@
+{
+  "question": "Q3",
+  "target": "Population creative CVRs over the common request distribution",
+  "input_audit": [
+    {
+      "policy": "A",
+      "rows": 100000,
+      "missing_cells": 0,
+      "duplicate_request_ids": 0,
+      "invalid_action_rows": 0,
+      "invalid_outcome_rows": 0,
+      "id_min": 0,
+      "id_max": 99999,
+      "id_monotonic": true,
+      "id_is_zero_based_position": true
+    },
+    {
+      "policy": "B",
+      "rows": 100000,
+      "missing_cells": 0,
+      "duplicate_request_ids": 0,
+      "invalid_action_rows": 0,
+      "invalid_outcome_rows": 0,
+      "id_min": 0,
+      "id_max": 99999,
+      "id_monotonic": true,
+      "id_is_zero_based_position": true
+    }
+  ],
+  "alignment": {
+    "shared_ids": 100000,
+    "only_A_ids": 0,
+    "only_B_ids": 0,
+    "same_id_order": true,
+    "A_coverage_fraction": 1.0,
+    "B_coverage_fraction": 1.0
+  },
+  "agreement_audit": [
+    {
+      "creative": 0,
+      "agreement_requests": 22909,
+      "outcome_discrepancies": 0
+    },
+    {
+      "creative": 1,
+      "agreement_requests": 22860,
+      "outcome_discrepancies": 0
+    }
+  ],
+  "agreement_requests": 45769,
+  "disagreement_requests": 54231,
+  "agreement_outcome_discrepancies": 0,
+  "fixed_potential_outcomes_compatible": true,
+  "empirical_conditional_rates": [
+    {
+      "policy": "A",
+      "creative": 0,
+      "requests": 47447,
+      "conversions": 22161,
+      "sample_selection_share": 0.47447,
+      "conditional_cvr": 0.467068518557548,
+      "wilson_95_lower": 0.462582157818949,
+      "wilson_95_upper": 0.471560211337729
+    },
+    {
+      "policy": "A",
+      "creative": 1,
+      "requests": 52553,
+      "conversions": 18328,
+      "sample_selection_share": 0.52553,
+      "conditional_cvr": 0.34875268776283,
+      "wilson_95_lower": 0.344689313091503,
+      "wilson_95_upper": 0.352838172222553
+    },
+    {
+      "policy": "B",
+      "creative": 0,
+      "requests": 52602,
+      "conversions": 34916,
+      "sample_selection_share": 0.52602,
+      "conditional_cvr": 0.663777042697996,
+      "wilson_95_lower": 0.659728091899876,
+      "wilson_95_upper": 0.667802074374291
+    },
+    {
+      "policy": "B",
+      "creative": 1,
+      "requests": 47398,
+      "conversions": 25768,
+      "sample_selection_share": 0.47398,
+      "conditional_cvr": 0.543651630870501,
+      "wilson_95_lower": 0.539164159257744,
+      "wilson_95_upper": 0.548132027401899
+    }
+  ],
+  "choice_strata": [
+    {
+      "stratum": "00",
+      "requests": 22909,
+      "weight": 0.22909,
+      "A_observed_cvr": 0.564494303548824,
+      "B_observed_cvr": 0.564494303548824,
+      "creative_0_covered": 22909,
+      "creative_0_mean": 0.564494303548824,
+      "creative_1_covered": 0,
+      "creative_1_mean": "unobserved"
+    },
+    {
+      "stratum": "01",
+      "requests": 24538,
+      "weight": 0.24538,
+      "A_observed_cvr": 0.376110522454968,
+      "B_observed_cvr": 0.632121607302959,
+      "creative_0_covered": 24538,
+      "creative_0_mean": 0.376110522454968,
+      "creative_1_covered": 24538,
+      "creative_1_mean": 0.632121607302959
+    },
+    {
+      "stratum": "10",
+      "requests": 29693,
+      "weight": 0.29693,
+      "A_observed_cvr": 0.27181490587007,
+      "B_observed_cvr": 0.740376519718452,
+      "creative_0_covered": 29693,
+      "creative_0_mean": 0.740376519718452,
+      "creative_1_covered": 29693,
+      "creative_1_mean": 0.27181490587007
+    },
+    {
+      "stratum": "11",
+      "requests": 22860,
+      "weight": 0.2286,
+      "A_observed_cvr": 0.448687664041995,
+      "B_observed_cvr": 0.448687664041995,
+      "creative_0_covered": 0,
+      "creative_0_mean": "unobserved",
+      "creative_1_covered": 22860,
+      "creative_1_mean": 0.448687664041995
+    }
+  ],
+  "creative_observed_coverage": [
+    {
+      "creative": 0,
+      "covered_requests": 77140,
+      "unobserved_requests": 22860,
+      "coverage_fraction": 0.7714,
+      "covered_population_cvr": 0.572271195229453,
+      "disagreement_requests": 54231,
+      "disagreement_cvr": 0.575556416071988
+    },
+    {
+      "creative": 1,
+      "covered_requests": 77091,
+      "unobserved_requests": 22909,
+      "coverage_fraction": 0.77091,
+      "covered_population_cvr": 0.438948774824558,
+      "disagreement_requests": 54231,
+      "disagreement_cvr": 0.434843539672881
+    }
+  ],
+  "creative_bounds": [
+    {
+      "creative": 0,
+      "known_contribution": 0.44145,
+      "missing_mass": 0.2286,
+      "identification_lower": 0.44145,
+      "identification_upper": 0.67005,
+      "conservative_95_envelope_lower": 0.436412553317784,
+      "conservative_95_envelope_upper": 0.675087446682216
+    },
+    {
+      "creative": 1,
+      "known_contribution": 0.33839,
+      "missing_mass": 0.22909,
+      "identification_lower": 0.33839,
+      "identification_upper": 0.56748,
+      "conservative_95_envelope_lower": 0.333352553317784,
+      "conservative_95_envelope_upper": 0.572517446682216
+    }
+  ],
+  "creative_0_minus_1_identification_bounds": [
+    -0.12602999999999998,
+    0.33166
+  ],
+  "population_ranking_conclusion": "Neither population creative ranking is identified by these logs.",
+  "sensitivity_grid": [
+    {
+      "theta_0_in_11": 0.0,
+      "theta_1_in_00": 0.0,
+      "mu_0": 0.44145,
+      "mu_1": 0.33839,
+      "mu_0_minus_mu_1": 0.10306
+    },
+    {
+      "theta_0_in_11": 0.0,
+      "theta_1_in_00": 0.25,
+      "mu_0": 0.44145,
+      "mu_1": 0.3956625,
+      "mu_0_minus_mu_1": 0.0457875
+    },
+    {
+      "theta_0_in_11": 0.0,
+      "theta_1_in_00": 0.5,
+      "mu_0": 0.44145,
+      "mu_1": 0.452935,
+      "mu_0_minus_mu_1": -0.011485
+    },
+    {
+      "theta_0_in_11": 0.0,
+      "theta_1_in_00": 0.75,
+      "mu_0": 0.44145,
+      "mu_1": 0.5102075,
+      "mu_0_minus_mu_1": -0.0687575
+    },
+    {
+      "theta_0_in_11": 0.0,
+      "theta_1_in_00": 1.0,
+      "mu_0": 0.44145,
+      "mu_1": 0.56748,
+      "mu_0_minus_mu_1": -0.12603
+    },
+    {
+      "theta_0_in_11": 0.25,
+      "theta_1_in_00": 0.0,
+      "mu_0": 0.4986,
+      "mu_1": 0.33839,
+      "mu_0_minus_mu_1": 0.16021
+    },
+    {
+      "theta_0_in_11": 0.25,
+      "theta_1_in_00": 0.25,
+      "mu_0": 0.4986,
+      "mu_1": 0.3956625,
+      "mu_0_minus_mu_1": 0.1029375
+    },
+    {
+      "theta_0_in_11": 0.25,
+      "theta_1_in_00": 0.5,
+      "mu_0": 0.4986,
+      "mu_1": 0.452935,
+      "mu_0_minus_mu_1": 0.045665
+    },
+    {
+      "theta_0_in_11": 0.25,
+      "theta_1_in_00": 0.75,
+      "mu_0": 0.4986,
+      "mu_1": 0.5102075,
+      "mu_0_minus_mu_1": -0.0116075
+    },
+    {
+      "theta_0_in_11": 0.25,
+      "theta_1_in_00": 1.0,
+      "mu_0": 0.4986,
+      "mu_1": 0.56748,
+      "mu_0_minus_mu_1": -0.06888
+    },
+    {
+      "theta_0_in_11": 0.5,
+      "theta_1_in_00": 0.0,
+      "mu_0": 0.55575,
+      "mu_1": 0.33839,
+      "mu_0_minus_mu_1": 0.21736
+    },
+    {
+      "theta_0_in_11": 0.5,
+      "theta_1_in_00": 0.25,
+      "mu_0": 0.55575,
+      "mu_1": 0.3956625,
+      "mu_0_minus_mu_1": 0.1600875
+    },
+    {
+      "theta_0_in_11": 0.5,
+      "theta_1_in_00": 0.5,
+      "mu_0": 0.55575,
+      "mu_1": 0.452935,
+      "mu_0_minus_mu_1": 0.102815
+    },
+    {
+      "theta_0_in_11": 0.5,
+      "theta_1_in_00": 0.75,
+      "mu_0": 0.55575,
+      "mu_1": 0.5102075,
+      "mu_0_minus_mu_1": 0.0455425
+    },
+    {
+      "theta_0_in_11": 0.5,
+      "theta_1_in_00": 1.0,
+      "mu_0": 0.55575,
+      "mu_1": 0.56748,
+      "mu_0_minus_mu_1": -0.01173
+    },
+    {
+      "theta_0_in_11": 0.75,
+      "theta_1_in_00": 0.0,
+      "mu_0": 0.6129,
+      "mu_1": 0.33839,
+      "mu_0_minus_mu_1": 0.27451
+    },
+    {
+      "theta_0_in_11": 0.75,
+      "theta_1_in_00": 0.25,
+      "mu_0": 0.6129,
+      "mu_1": 0.3956625,
+      "mu_0_minus_mu_1": 0.2172375
+    },
+    {
+      "theta_0_in_11": 0.75,
+      "theta_1_in_00": 0.5,
+      "mu_0": 0.6129,
+      "mu_1": 0.452935,
+      "mu_0_minus_mu_1": 0.159965
+    },
+    {
+      "theta_0_in_11": 0.75,
+      "theta_1_in_00": 0.75,
+      "mu_0": 0.6129,
+      "mu_1": 0.5102075,
+      "mu_0_minus_mu_1": 0.1026925
+    },
+    {
+      "theta_0_in_11": 0.75,
+      "theta_1_in_00": 1.0,
+      "mu_0": 0.6129,
+      "mu_1": 0.56748,
+      "mu_0_minus_mu_1": 0.04542
+    },
+    {
+      "theta_0_in_11": 1.0,
+      "theta_1_in_00": 0.0,
+      "mu_0": 0.67005,
+      "mu_1": 0.33839,
+      "mu_0_minus_mu_1": 0.33166
+    },
+    {
+      "theta_0_in_11": 1.0,
+      "theta_1_in_00": 0.25,
+      "mu_0": 0.67005,
+      "mu_1": 0.3956625,
+      "mu_0_minus_mu_1": 0.2743875
+    },
+    {
+      "theta_0_in_11": 1.0,
+      "theta_1_in_00": 0.5,
+      "mu_0": 0.67005,
+      "mu_1": 0.452935,
+      "mu_0_minus_mu_1": 0.217115
+    },
+    {
+      "theta_0_in_11": 1.0,
+      "theta_1_in_00": 0.75,
+      "mu_0": 0.67005,
+      "mu_1": 0.5102075,
+      "mu_0_minus_mu_1": 0.1598425
+    },
+    {
+      "theta_0_in_11": 1.0,
+      "theta_1_in_00": 1.0,
+      "mu_0": 0.67005,
+      "mu_1": 0.56748,
+      "mu_0_minus_mu_1": 0.10257
+    }
+  ],
+  "paired_policy_comparison": {
+    "requests": 100000,
+    "A_policy_cvr": 0.40489,
+    "B_policy_cvr": 0.60684,
+    "B_minus_A": 0.20195,
+    "paired_standard_error": 0.0015997148389246313,
+    "paired_normal_95_lower": 0.19881461653017343,
+    "paired_normal_95_upper": 0.20508538346982655,
+    "hoeffding_95_lower": 0.19336061183306524,
+    "hoeffding_95_upper": 0.21053938816693474,
+    "B_better_requests": 24932,
+    "A_better_requests": 4737,
+    "equal_outcome_requests": 70331
+  },
+  "independent_half_half_exploration": {
+    "expected_policy_cvr_lower": 0.38992000000000004,
+    "expected_policy_cvr_upper": 0.618765,
+    "actual_randomized_log_available": false
+  },
+  "uncertainty": {
+    "identification_interval_is_95_confidence_interval": false,
+    "endpoint_envelope_method": "Union-bound Hoeffding for four bounded means",
+    "simultaneous_confidence_level": 0.95,
+    "endpoint_hoeffding_radius": 0.005037446682216015,
+    "policy_normal_interval_method": "Paired request moments, iid-request CLT",
+    "policy_hoeffding_radius": 0.00858938816693475,
+    "request_independence_assumed": true
+  },
+  "assumptions_and_caveats": [
+    "CSV index IDs are common request IDs, supported by assignment and full coverage.",
+    "Fixed request-level outcomes yield exact finite-request sharp bounds if consistent.",
+    "No agreement conflicts is compatible with, but does not prove, fixed outcomes.",
+    "Stochastic interpretation requires policy-invariant means and unbiased simulator draws.",
+    "Stochastic agreement observations are averaged; their means remain estimated.",
+    "Population confidence calculations assume iid requests and a stable distribution.",
+    "Missing agreement counterfactuals prevent point identification and may prevent ranking.",
+    "Marginal action shares are not conditional propensities.",
+    "No randomized exploration log or observed exploration rates are available.",
+    "IPS/DR require consistency, conditional exchangeability and overlap."
+  ],
+  "figure_paths": [
+    "artifacts/q3_stratum_means.png",
+    "artifacts/q3_identification_bounds.png",
+    "artifacts/q3_counterfactual_sensitivity.png"
+  ]
+}
