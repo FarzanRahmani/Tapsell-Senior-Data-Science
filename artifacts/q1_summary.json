@@ -1,0 +1,686 @@
+{
+  "question": "Q1",
+  "schema_version": 1,
+  "seed": 20250405,
+  "confidence_level": 0.95,
+  "primary_target": "Observed 30-day request mix; day weights N_day / N",
+  "effect_direction": "B minus A; relative lift B / A - 1",
+  "causal_assumptions": [
+    "Randomized or exchangeable assignment within day; requires verification",
+    "Positive allocation to both policies on every target day",
+    "Consistency, no interference, comparable mature outcome ascertainment"
+  ],
+  "primary_uncertainty": "Fixed days and allocation counts; independent Bernoulli requests",
+  "lift_uncertainty": "Delta method for ratio of standardized rates",
+  "bootstrap_caveat": "Paired day/block percentile sensitivity; only 30 days, unverified stationarity; not a future prediction interval",
+  "audit": {
+    "rows": 3000000,
+    "days": 30,
+    "creatives": 10,
+    "missing_cells": 0,
+    "duplicate_request_indices": 0,
+    "total_conversions": 151041,
+    "memory_mib": 94.41408157348633,
+    "min_daily_requests": 100000,
+    "max_daily_requests": 100000,
+    "min_daily_b_allocation": 0.11733,
+    "max_daily_b_allocation": 0.89592,
+    "minimum_arm_day_conversions": 415,
+    "minimum_arm_day_nonconversions": 9777
+  },
+  "estimates": {
+    "Naive pooled": {
+      "rate_a": 0.043571202636399076,
+      "rate_b": 0.055961647476182055,
+      "rate_a_se": 0.00017508448810642097,
+      "rate_b_se": 0.0001794496774380481,
+      "difference_b_minus_a": 0.01239044483978298,
+      "difference_se": 0.0002507125140636322,
+      "difference_ci_low": 0.011899057341744769,
+      "difference_ci_high": 0.01288183233782119,
+      "relative_lift": 0.28437233975800535,
+      "relative_lift_se": 0.006602947797515824,
+      "relative_lift_ci_low": 0.2714307998830763,
+      "relative_lift_ci_high": 0.29731387963293443
+    },
+    "Common historical requests (primary)": {
+      "rate_a": 0.050359557121922235,
+      "rate_b": 0.05030387973135042,
+      "rate_a_se": 0.00024667894354174133,
+      "rate_b_se": 0.00018697183674253512,
+      "difference_b_minus_a": -5.567739057181498e-05,
+      "difference_se": 0.00030953023910717804,
+      "difference_ci_low": -0.0006623455113479554,
+      "difference_ci_high": 0.0005509907302043254,
+      "relative_lift": -0.001105597303745487,
+      "relative_lift_se": 0.006142090031263662,
+      "relative_lift_ci_low": -0.01314387255482476,
+      "relative_lift_ci_high": 0.010932677947333786
+    },
+    "Equal days (sensitivity)": {
+      "rate_a": 0.050359557121922235,
+      "rate_b": 0.05030387973135042,
+      "rate_a_se": 0.00024667894354174133,
+      "rate_b_se": 0.00018697183674253512,
+      "difference_b_minus_a": -5.567739057181498e-05,
+      "difference_se": 0.00030953023910717804,
+      "difference_ci_low": -0.0006623455113479554,
+      "difference_ci_high": 0.0005509907302043254,
+      "relative_lift": -0.001105597303745487,
+      "relative_lift_se": 0.006142090031263662,
+      "relative_lift_ci_low": -0.01314387255482476,
+      "relative_lift_ci_high": 0.010932677947333786
+    }
+  },
+  "daily_statistics": [
+    {
+      "day": 0,
+      "algorithm": "A",
+      "requests": 66034,
+      "conversions": 1735,
+      "conversion_rate": 0.026274343520004847,
+      "allocation": 0.66034,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 0,
+      "algorithm": "B",
+      "requests": 33966,
+      "conversions": 910,
+      "conversion_rate": 0.026791497379732673,
+      "allocation": 0.33966,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 1,
+      "algorithm": "A",
+      "requests": 68185,
+      "conversions": 1922,
+      "conversion_rate": 0.02818801789249835,
+      "allocation": 0.68185,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 1,
+      "algorithm": "B",
+      "requests": 31815,
+      "conversions": 880,
+      "conversion_rate": 0.02765990884802766,
+      "allocation": 0.31815,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 2,
+      "algorithm": "A",
+      "requests": 69532,
+      "conversions": 2000,
+      "conversion_rate": 0.02876373468331128,
+      "allocation": 0.69532,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 2,
+      "algorithm": "B",
+      "requests": 30468,
+      "conversions": 886,
+      "conversion_rate": 0.02907969016673231,
+      "allocation": 0.30468,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 3,
+      "algorithm": "A",
+      "requests": 77534,
+      "conversions": 2535,
+      "conversion_rate": 0.03269533366007171,
+      "allocation": 0.77534,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 3,
+      "algorithm": "B",
+      "requests": 22466,
+      "conversions": 765,
+      "conversion_rate": 0.03405145553280513,
+      "allocation": 0.22466,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 4,
+      "algorithm": "A",
+      "requests": 86116,
+      "conversions": 2937,
+      "conversion_rate": 0.03410516048121139,
+      "allocation": 0.86116,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 4,
+      "algorithm": "B",
+      "requests": 13884,
+      "conversions": 523,
+      "conversion_rate": 0.037669259579371936,
+      "allocation": 0.13884,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 5,
+      "algorithm": "A",
+      "requests": 88267,
+      "conversions": 3217,
+      "conversion_rate": 0.036446236985509875,
+      "allocation": 0.88267,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 5,
+      "algorithm": "B",
+      "requests": 11733,
+      "conversions": 415,
+      "conversion_rate": 0.035370323020540356,
+      "allocation": 0.11733,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 6,
+      "algorithm": "A",
+      "requests": 82734,
+      "conversions": 3170,
+      "conversion_rate": 0.038315565547417024,
+      "allocation": 0.82734,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 6,
+      "algorithm": "B",
+      "requests": 17266,
+      "conversions": 610,
+      "conversion_rate": 0.03532954940345187,
+      "allocation": 0.17266,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 7,
+      "algorithm": "A",
+      "requests": 71958,
+      "conversions": 2913,
+      "conversion_rate": 0.04048194780288502,
+      "allocation": 0.71958,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 7,
+      "algorithm": "B",
+      "requests": 28042,
+      "conversions": 1070,
+      "conversion_rate": 0.0381570501390771,
+      "allocation": 0.28042,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 8,
+      "algorithm": "A",
+      "requests": 68228,
+      "conversions": 2905,
+      "conversion_rate": 0.04257782728498564,
+      "allocation": 0.68228,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 8,
+      "algorithm": "B",
+      "requests": 31772,
+      "conversions": 1378,
+      "conversion_rate": 0.04337152209492635,
+      "allocation": 0.31772,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 9,
+      "algorithm": "A",
+      "requests": 66067,
+      "conversions": 2831,
+      "conversion_rate": 0.042850439705147805,
+      "allocation": 0.66067,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 9,
+      "algorithm": "B",
+      "requests": 33933,
+      "conversions": 1428,
+      "conversion_rate": 0.04208292812306604,
+      "allocation": 0.33933,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 10,
+      "algorithm": "A",
+      "requests": 64121,
+      "conversions": 2800,
+      "conversion_rate": 0.04366744124389826,
+      "allocation": 0.64121,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 10,
+      "algorithm": "B",
+      "requests": 35879,
+      "conversions": 1551,
+      "conversion_rate": 0.04322862956046713,
+      "allocation": 0.35879,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 11,
+      "algorithm": "A",
+      "requests": 56705,
+      "conversions": 2626,
+      "conversion_rate": 0.04630984921964553,
+      "allocation": 0.56705,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 11,
+      "algorithm": "B",
+      "requests": 43295,
+      "conversions": 1943,
+      "conversion_rate": 0.04487816145051392,
+      "allocation": 0.43295,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 12,
+      "algorithm": "A",
+      "requests": 52624,
+      "conversions": 2371,
+      "conversion_rate": 0.0450554879902706,
+      "allocation": 0.52624,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 12,
+      "algorithm": "B",
+      "requests": 47376,
+      "conversions": 2157,
+      "conversion_rate": 0.04552938196555218,
+      "allocation": 0.47376,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 13,
+      "algorithm": "A",
+      "requests": 50645,
+      "conversions": 2303,
+      "conversion_rate": 0.045473393227366966,
+      "allocation": 0.50645,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 13,
+      "algorithm": "B",
+      "requests": 49355,
+      "conversions": 2260,
+      "conversion_rate": 0.04579070003039206,
+      "allocation": 0.49355,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 14,
+      "algorithm": "A",
+      "requests": 43087,
+      "conversions": 2064,
+      "conversion_rate": 0.0479030798152575,
+      "allocation": 0.43087,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 14,
+      "algorithm": "B",
+      "requests": 56913,
+      "conversions": 2760,
+      "conversion_rate": 0.04849507142480628,
+      "allocation": 0.56913,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 15,
+      "algorithm": "A",
+      "requests": 37202,
+      "conversions": 1866,
+      "conversion_rate": 0.05015859362399871,
+      "allocation": 0.37202,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 15,
+      "algorithm": "B",
+      "requests": 62798,
+      "conversions": 3110,
+      "conversion_rate": 0.04952387018694863,
+      "allocation": 0.62798,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 16,
+      "algorithm": "A",
+      "requests": 36055,
+      "conversions": 1821,
+      "conversion_rate": 0.05050617112744418,
+      "allocation": 0.36055,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 16,
+      "algorithm": "B",
+      "requests": 63945,
+      "conversions": 3434,
+      "conversion_rate": 0.053702400500430056,
+      "allocation": 0.63945,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 17,
+      "algorithm": "A",
+      "requests": 33458,
+      "conversions": 1817,
+      "conversion_rate": 0.05430689222308566,
+      "allocation": 0.33458,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 17,
+      "algorithm": "B",
+      "requests": 66542,
+      "conversions": 3443,
+      "conversion_rate": 0.05174175708575035,
+      "allocation": 0.66542,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 18,
+      "algorithm": "A",
+      "requests": 30730,
+      "conversions": 1704,
+      "conversion_rate": 0.055450699642043605,
+      "allocation": 0.3073,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 18,
+      "algorithm": "B",
+      "requests": 69270,
+      "conversions": 3768,
+      "conversion_rate": 0.054395842355998265,
+      "allocation": 0.6927,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 19,
+      "algorithm": "A",
+      "requests": 29813,
+      "conversions": 1762,
+      "conversion_rate": 0.0591017341428236,
+      "allocation": 0.29813,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 19,
+      "algorithm": "B",
+      "requests": 70187,
+      "conversions": 4278,
+      "conversion_rate": 0.060951458247253766,
+      "allocation": 0.70187,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 20,
+      "algorithm": "A",
+      "requests": 26019,
+      "conversions": 1644,
+      "conversion_rate": 0.0631845958722472,
+      "allocation": 0.26019,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 20,
+      "algorithm": "B",
+      "requests": 73981,
+      "conversions": 4655,
+      "conversion_rate": 0.06292156094132277,
+      "allocation": 0.73981,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 21,
+      "algorithm": "A",
+      "requests": 25800,
+      "conversions": 1663,
+      "conversion_rate": 0.06445736434108527,
+      "allocation": 0.258,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 21,
+      "algorithm": "B",
+      "requests": 74200,
+      "conversions": 4710,
+      "conversion_rate": 0.06347708894878706,
+      "allocation": 0.742,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 22,
+      "algorithm": "A",
+      "requests": 25431,
+      "conversions": 1707,
+      "conversion_rate": 0.06712280287837678,
+      "allocation": 0.25431,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 22,
+      "algorithm": "B",
+      "requests": 74569,
+      "conversions": 4899,
+      "conversion_rate": 0.06569754187396908,
+      "allocation": 0.74569,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 23,
+      "algorithm": "A",
+      "requests": 19028,
+      "conversions": 1275,
+      "conversion_rate": 0.06700651671221358,
+      "allocation": 0.19028,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 23,
+      "algorithm": "B",
+      "requests": 80972,
+      "conversions": 5330,
+      "conversion_rate": 0.06582522353406116,
+      "allocation": 0.80972,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 24,
+      "algorithm": "A",
+      "requests": 18876,
+      "conversions": 1293,
+      "conversion_rate": 0.06849968213604578,
+      "allocation": 0.18876,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 24,
+      "algorithm": "B",
+      "requests": 81124,
+      "conversions": 5634,
+      "conversion_rate": 0.06944923820324442,
+      "allocation": 0.81124,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 25,
+      "algorithm": "A",
+      "requests": 17994,
+      "conversions": 1222,
+      "conversion_rate": 0.06791152606424364,
+      "allocation": 0.17994,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 25,
+      "algorithm": "B",
+      "requests": 82006,
+      "conversions": 5667,
+      "conversion_rate": 0.06910469965612272,
+      "allocation": 0.82006,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 26,
+      "algorithm": "A",
+      "requests": 13905,
+      "conversions": 951,
+      "conversion_rate": 0.06839266450916937,
+      "allocation": 0.13905,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 26,
+      "algorithm": "B",
+      "requests": 86095,
+      "conversions": 6076,
+      "conversion_rate": 0.07057320401881642,
+      "allocation": 0.86095,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 27,
+      "algorithm": "A",
+      "requests": 11858,
+      "conversions": 850,
+      "conversion_rate": 0.0716815651880587,
+      "allocation": 0.11858,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 27,
+      "algorithm": "B",
+      "requests": 88142,
+      "conversions": 5891,
+      "conversion_rate": 0.06683533389303624,
+      "allocation": 0.88142,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 28,
+      "algorithm": "A",
+      "requests": 11016,
+      "conversions": 697,
+      "conversion_rate": 0.06327160493827161,
+      "allocation": 0.11016,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 28,
+      "algorithm": "B",
+      "requests": 88984,
+      "conversions": 5692,
+      "conversion_rate": 0.06396655578530971,
+      "allocation": 0.88984,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 29,
+      "algorithm": "A",
+      "requests": 10408,
+      "conversions": 631,
+      "conversion_rate": 0.06062644119907763,
+      "allocation": 0.10408,
+      "target_weight": 0.03333333333333333
+    },
+    {
+      "day": 29,
+      "algorithm": "B",
+      "requests": 89592,
+      "conversions": 5686,
+      "conversion_rate": 0.06346548798999911,
+      "allocation": 0.89592,
+      "target_weight": 0.03333333333333333
+    }
+  ],
+  "ipw_equivalence": [
+    {
+      "algorithm": "A",
+      "ipw_rate": 0.050359557121922235,
+      "standardized_rate": 0.050359557121922235,
+      "weighted_denominator": 3000000.0,
+      "minimum_propensity": 0.10408,
+      "maximum_inverse_weight": 9.607993850883934,
+      "kish_effective_requests": 897927.2587949141
+    },
+    {
+      "algorithm": "B",
+      "ipw_rate": 0.050303879731350434,
+      "standardized_rate": 0.05030387973135042,
+      "weighted_denominator": 3000000.0,
+      "minimum_propensity": 0.11733,
+      "maximum_inverse_weight": 8.522969402539845,
+      "kish_effective_requests": 1187645.552462627
+    }
+  ],
+  "day_bootstrap_sensitivity": {
+    "Paired days, block 1": {
+      "block_length": 1,
+      "replicates": 20000,
+      "seed": 20250406,
+      "difference_ci_low": -0.0007207754365761336,
+      "difference_ci_high": 0.000588792399946279,
+      "relative_lift_ci_low": -0.014241575024191475,
+      "relative_lift_ci_high": 0.011793156805431915,
+      "bootstrap_difference_sd": 0.00033238229125071695
+    },
+    "Paired days, block 3": {
+      "block_length": 3,
+      "replicates": 20000,
+      "seed": 20250408,
+      "difference_ci_low": -0.0005977193778481855,
+      "difference_ci_high": 0.0004947201489043753,
+      "relative_lift_ci_low": -0.011804882768570196,
+      "relative_lift_ci_high": 0.01030126080771679,
+      "bootstrap_difference_sd": 0.00027790411240342315
+    },
+    "Paired days, block 5": {
+      "block_length": 5,
+      "replicates": 20000,
+      "seed": 20250410,
+      "difference_ci_low": -0.0005066118806306115,
+      "difference_ci_high": 0.00039140484173028203,
+      "relative_lift_ci_low": -0.010195657851504046,
+      "relative_lift_ci_high": 0.008518854268619052,
+      "bootstrap_difference_sd": 0.00022974392687527832
+    }
+  },
+  "diagnostics": {
+    "simpson_sign_reversal": true,
+    "days_b_empirically_higher": 15,
+    "allocation_b_vs_daily_a_rate_correlation": 0.9197573089528039
+  },
+  "decision": {
+    "historical_point_estimate_winner": "A",
+    "recommended_action": "Continue a concurrent randomized comparison; do not select a winner from pooled rates",
+    "primary_ci_excludes_zero": false,
+    "all_bootstrap_intervals_retain_direction": false,
+    "deployment_condition": "Verify identification and assume historical ranking persists"
+  },
+  "figures": [
+    "q1_daily_context.png",
+    "q1_simpson.png",
+    "q1_effect_intervals.png"
+  ]
+}
