@@ -1,0 +1,236 @@
+{
+  "cutoff": 6000,
+  "cutoff_definition": {
+    "impression": "impression_time < 6000",
+    "observable_conversion": "conversion_time <= 6000 and pre-cutoff impression"
+  },
+  "audit": {
+    "rows": 10000,
+    "columns": [
+      "event_id",
+      "winner",
+      "conversions",
+      "impression_time",
+      "conversion_time",
+      "delay"
+    ],
+    "creative_values": [
+      0,
+      1
+    ],
+    "conversion_rows": 76,
+    "non_conversion_rows": 9924,
+    "missing_conversion_time": 9924,
+    "missing_conversion_time_among_conversions": 0,
+    "negative_delays_among_conversions": 0,
+    "impression_time_min": 0,
+    "impression_time_max": 9999,
+    "conversion_time_min": 680.0,
+    "conversion_time_max": 14156.0,
+    "duplicate_impression_ids": 0
+  },
+  "cutoff_strict": [
+    {
+      "creative": 0,
+      "impressions": 3084,
+      "observed_conversions": 11,
+      "eventual_pre_cutoff_conversions": 23,
+      "observed_rate": 0.0035667963683527885,
+      "eventual_pre_cutoff_rate": 0.0074578469520103765,
+      "boundary_definition": "impression < cutoff"
+    },
+    {
+      "creative": 1,
+      "impressions": 2916,
+      "observed_conversions": 13,
+      "eventual_pre_cutoff_conversions": 27,
+      "observed_rate": 0.004458161865569273,
+      "eventual_pre_cutoff_rate": 0.009259259259259259,
+      "boundary_definition": "impression < cutoff"
+    }
+  ],
+  "cutoff_inclusive_boundary_sensitivity": [
+    {
+      "creative": 0,
+      "impressions": 3085,
+      "observed_conversions": 11,
+      "eventual_pre_cutoff_conversions": 23,
+      "observed_rate": 0.003565640194489465,
+      "eventual_pre_cutoff_rate": 0.0074554294975688815,
+      "boundary_definition": "impression <= cutoff"
+    },
+    {
+      "creative": 1,
+      "impressions": 2916,
+      "observed_conversions": 13,
+      "eventual_pre_cutoff_conversions": 27,
+      "observed_rate": 0.004458161865569273,
+      "eventual_pre_cutoff_rate": 0.009259259259259259,
+      "boundary_definition": "impression <= cutoff"
+    }
+  ],
+  "full_eventual_rates": [
+    {
+      "creative": 0,
+      "impressions": 5067,
+      "conversions": 39,
+      "full_rate": 0.0076968620485494375
+    },
+    {
+      "creative": 1,
+      "impressions": 4933,
+      "conversions": 37,
+      "full_rate": 0.0075005067909993915
+    }
+  ],
+  "exact_gap_decomposition": [
+    {
+      "creative": 0,
+      "cutoff_observed_rate": 0.0035667963683527885,
+      "pre_cutoff_eventual_rate_oracle": 0.0074578469520103765,
+      "full_eventual_rate": 0.0076968620485494375,
+      "delay_gap_within_pre_cutoff": 0.003891050583657588,
+      "cohort_mix_gap": 0.000239015096539061,
+      "full_minus_cutoff_gap": 0.0041300656801966495,
+      "decomposition_check": 0.004130065680196649
+    },
+    {
+      "creative": 1,
+      "cutoff_observed_rate": 0.004458161865569273,
+      "pre_cutoff_eventual_rate_oracle": 0.009259259259259259,
+      "full_eventual_rate": 0.0075005067909993915,
+      "delay_gap_within_pre_cutoff": 0.004801097393689986,
+      "cohort_mix_gap": -0.0017587524682598672,
+      "full_minus_cutoff_gap": 0.0030423449254301186,
+      "decomposition_check": 0.0030423449254301186
+    }
+  ],
+  "maturity_tradeoff": [
+    {
+      "creative": 0,
+      "maturity_window": 0,
+      "mature_before": 6000,
+      "impressions": 3084,
+      "observed_conversions": 11,
+      "eventual_conversions_oracle": 23,
+      "observed_rate": 0.0035667963683527885,
+      "wilson_low": 0.0019928159743711226,
+      "wilson_high": 0.00637600708960988,
+      "feedback_coverage_oracle": 0.4782608695652174
+    },
+    {
+      "creative": 1,
+      "maturity_window": 0,
+      "mature_before": 6000,
+      "impressions": 2916,
+      "observed_conversions": 13,
+      "eventual_conversions_oracle": 27,
+      "observed_rate": 0.004458161865569273,
+      "wilson_low": 0.0026072468097426554,
+      "wilson_high": 0.007613033632867656,
+      "feedback_coverage_oracle": 0.48148148148148145
+    },
+    {
+      "creative": 0,
+      "maturity_window": 500,
+      "mature_before": 5500,
+      "impressions": 2823,
+      "observed_conversions": 11,
+      "eventual_conversions_oracle": 21,
+      "observed_rate": 0.0038965639390719092,
+      "wilson_low": 0.002177175311959625,
+      "wilson_high": 0.006964334421022936,
+      "feedback_coverage_oracle": 0.5238095238095238
+    },
+    {
+      "creative": 1,
+      "maturity_window": 500,
+      "mature_before": 5500,
+      "impressions": 2677,
+      "observed_conversions": 13,
+      "eventual_conversions_oracle": 25,
+      "observed_rate": 0.004856182293612252,
+      "wilson_low": 0.002840193091886552,
+      "wilson_high": 0.00829123668001791,
+      "feedback_coverage_oracle": 0.52
+    },
+    {
+      "creative": 0,
+      "maturity_window": 1000,
+      "mature_before": 5000,
+      "impressions": 2574,
+      "observed_conversions": 11,
+      "eventual_conversions_oracle": 20,
+      "observed_rate": 0.004273504273504274,
+      "wilson_low": 0.002387930625135826,
+      "wilson_high": 0.007636579802502552,
+      "feedback_coverage_oracle": 0.55
+    },
+    {
+      "creative": 1,
+      "maturity_window": 1000,
+      "mature_before": 5000,
+      "impressions": 2426,
+      "observed_conversions": 13,
+      "eventual_conversions_oracle": 21,
+      "observed_rate": 0.0053586150041220115,
+      "wilson_low": 0.003134288689097108,
+      "wilson_high": 0.009147005696512226,
+      "feedback_coverage_oracle": 0.6190476190476191
+    },
+    {
+      "creative": 0,
+      "maturity_window": 2000,
+      "mature_before": 4000,
+      "impressions": 2069,
+      "observed_conversions": 11,
+      "eventual_conversions_oracle": 15,
+      "observed_rate": 0.005316578057032383,
+      "wilson_low": 0.00297126679898434,
+      "wilson_high": 0.009495484157769907,
+      "feedback_coverage_oracle": 0.7333333333333333
+    },
+    {
+      "creative": 1,
+      "maturity_window": 2000,
+      "mature_before": 4000,
+      "impressions": 1931,
+      "observed_conversions": 13,
+      "eventual_conversions_oracle": 15,
+      "observed_rate": 0.006732263076126359,
+      "wilson_low": 0.003938576707058864,
+      "wilson_high": 0.01148470135353276,
+      "feedback_coverage_oracle": 0.8666666666666667
+    },
+    {
+      "creative": 0,
+      "maturity_window": 3000,
+      "mature_before": 3000,
+      "impressions": 1538,
+      "observed_conversions": 10,
+      "eventual_conversions_oracle": 12,
+      "observed_rate": 0.006501950585175552,
+      "wilson_low": 0.0035355138644584524,
+      "wilson_high": 0.011927553158768835,
+      "feedback_coverage_oracle": 0.8333333333333334
+    },
+    {
+      "creative": 1,
+      "maturity_window": 3000,
+      "mature_before": 3000,
+      "impressions": 1462,
+      "observed_conversions": 12,
+      "eventual_conversions_oracle": 13,
+      "observed_rate": 0.008207934336525308,
+      "wilson_low": 0.0047014318732156194,
+      "wilson_high": 0.014292161977579716,
+      "feedback_coverage_oracle": 0.9230769230769231
+    }
+  ],
+  "figures": [
+    "artifacts\\q2_delay_ecdf.png",
+    "artifacts\\q2_cohort_rates.png",
+    "artifacts\\q2_maturity_tradeoff.png"
+  ],
+  "retrospective_oracle_warning": "Eventual labels, oracle rates, and feedback coverage use future data and were unavailable at training cutoff."
+}
