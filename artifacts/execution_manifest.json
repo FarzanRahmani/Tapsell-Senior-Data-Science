@@ -1,0 +1,41 @@
+{
+  "validated_at_utc": "2026-11-20T15:21:29.026651+00:00",
+  "python": "3.12.16",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "jupytext": "1.19.6",
+    "nbclient": "0.11.0",
+    "nbformat": "5.11.1",
+    "ruff": "0.17.5"
+  },
+  "executed_code_cells": {
+    "01_ab_test.ipynb": 8,
+    "02_delayed_feedback.ipynb": 15,
+    "03_selection_bias.ipynb": 10,
+    "04_contextual_bandits.ipynb": 4
+  },
+  "sha256": {
+    "datasets/Q1.csv": "1c515231a65c9fbd4144e18a107e5e159f33361683d07d5358b59eabc56c7ac5",
+    "datasets/Q2.csv": "f86aae0310f8fe6ed2dcfd2c4a146809eabfdefff46c9ff513018dccc2647848",
+    "datasets/Q3-Alg-A.csv": "b128e8f50dafbd5c794d5d4e6c3131ce559afb31e4364f09af39f824eca01ee7",
+    "datasets/Q3-Alg-B.csv": "f3f1f857b50308973fe8e0f3e336570800d6df56f53b8d19bbb2841737e89b7d",
+    "notebooks/01_ab_test.py": "6251013bf16a54068bf928b5cc1c53ea4cae643c829bc54b96201aaabed18b77",
+    "notebooks/02_delayed_feedback.py": "c554abebeffac6b61efc0636992d0ea9a3b42d0e9e465f759f0db939643a3326",
+    "notebooks/03_selection_bias.py": "7d116c19d3c25c6f5fd015ee92bfc65d073a3e7925b1f470f9cac163cfc0e5f4",
+    "notebooks/04_contextual_bandits.py": "4d1d4e58a7ffc1d44a9813d78d2c85534f452eb82ff996a695ea1f6deeae14d0",
+    "notebooks/01_ab_test.ipynb": "d71d1616dbb7f745afc824cbccfb339b4aa26ffaba204bd531f95d622ce04d1f",
+    "notebooks/02_delayed_feedback.ipynb": "28b97ea5410ab885ae939660f8037d47e3996043ce5991a6df30c26647b4efd9",
+    "notebooks/03_selection_bias.ipynb": "c38275e643a4dd8ca9f9ba0738f11a5ae58b0c13ba63143e51c01447967f98fd",
+    "notebooks/04_contextual_bandits.ipynb": "dd979ca3beb63c4a537bc14197b3572dee1c6ce0385c1713612a34f917fa3072",
+    "scripts/render_results.py": "f60ebe0b5087438c86e903607ae6804b0847ceb732b229201ed1b5f51d8c74cf",
+    "scripts/run_project.py": "a00f40717d795bbd0f53f9cd89cfa6fc798347fbb5d59c2a9bcba5983dd36432",
+    "report/report.tex": "db71c0b53cd4b0d6615fd76b92eba9119fe96ac1307702cfbf35dba82e69531b",
+    "uv.lock": "072f04e1aa91738a230de04911b96ed987ca7d398a23c33afa9816ed5a54f9eb",
+    "pyproject.toml": "b4a899939067a7058baea4d9f1c2b7df68bb142e3036065f0d7bdfa1e7808fb2"
+  }
+}
