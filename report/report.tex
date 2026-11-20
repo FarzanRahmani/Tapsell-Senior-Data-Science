@@ -1,0 +1,460 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs,array}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{18354A}
+\definecolor{teal}{HTML}{087F8C}
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=teal,citecolor=navy,
+  pdftitle={Tapsell: Reliable Decisions from Advertising Feedback},
+  pdfsubject={Senior Data Scientist Take-Home Assignment}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlist{nosep,leftmargin=*}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{navy}{TAPSELL / DATA SCIENCE}}
+\fancyhead[R]{\small Technical assessment}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\graphicspath{{../artifacts/}}
+\input{results.tex}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\vspace*{24mm}
+{\large\sffamily\textcolor{teal}{SENIOR DATA SCIENTIST / TECHNICAL ASSESSMENT}\par}
+\vspace{13mm}
+{\huge\bfseries\textcolor{navy}{Reliable Decisions from\\[3mm] Advertising Feedback}\par}
+\vspace{8mm}
+{\Large Experiments, delayed conversions,\\selection bias, and contextual bandits\par}
+\vspace{15mm}
+\rule{\linewidth}{0.5pt}
+\vspace{5mm}
+This report answers all three required questions and the optional section of
+the Tapsell Senior Data Scientist assignment dated April 5, 2025. Every
+empirical result is generated from the supplied CSVs by an independently
+executable notebook. The bandit experiment is explicitly synthetic.
+\vfill
+\begin{tabular}{@{}ll@{}}
+Project & \texttt{tapsell-senior-data-science}\\
+Analysis environment & Python \PythonVersion{}, managed with \texttt{uv}\\
+Deliverables & Four executed notebooks, source, figures, and this report\\
+Build date & \today
+\end{tabular}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\pagenumbering{arabic}
+
+\section*{Executive Decision}
+The three questions illustrate different failures of naive averaging. The
+appropriate response depends on the estimand and the information that was
+available when the decision was made.
+
+\begin{enumerate}
+\item \textbf{Q1: adjust for day before choosing a policy.} The naive conversion
+rate favors B, but B receives more traffic on later, higher-converting days.
+On a common request distribution, the estimated difference B minus A is
+\QOneDifference{} percentage points, with a 95\% interval of
+[\QOneLow{}, \QOneHigh{}]. This experiment does not establish a winner.
+Retain the incumbent until operational costs or an adequately powered,
+predeclared randomized test resolve the choice.
+\item \textbf{Q2: train on what was observable, and distinguish pending labels.}
+At time 6000, recent conversions are still missing. The apparent discrepancy
+contains both delayed observation within the training cohort and the
+difference between that cohort and the complete dataset. Both creatives have
+about 48\% observable feedback coverage in the training cohort; cohort
+composition also contributes to their apparent ordering change.
+\item \textbf{Q3: paired logs improve coverage, but do not identify all outcomes.}
+The two policies see the same requests. Joining them reveals both outcomes
+when their choices disagree, but leaves a counterfactual missing when they
+agree. Report sharp identification bounds, not a manufactured point estimate.
+The observed policy B nevertheless outperforms A on this request stream by
+\QThreePolicyDifference{} percentage points.
+\item \textbf{Q4: combine prediction with controlled exploration.} A calibrated
+CVR model is an outcome predictor; a contextual bandit is a traffic allocation
+policy. Use them together with delayed-label handling, conditional propensity
+logging, and persistent randomized audit traffic.
+\end{enumerate}
+
+\clearpage
+\tableofcontents
+\newpage
+\section{Scope, Data, and Reproducibility}
+The objective is expected revenue $v_a\Pr(Y(a)=1\mid u,z)$ per request. Since
+all creative values are equal in this assignment, conversion probability
+is proportional to expected revenue. ``Conversion'' follows the brief's
+click-based definition; installation or purchase optimization would require
+a separately specified reward and attribution window.
+
+\input{data_table.tex}
+
+Each notebook validates its input schema, request identifiers, binary
+outcomes, and relevant time or action constraints. Input hashes, package
+versions, and executed cell counts are recorded in
+\texttt{artifacts/execution\_manifest.json}. No unobserved user/zone features,
+randomization propensities, or additional events are invented. Sampling
+uncertainty, identification uncertainty, and future distribution changes are
+kept separate throughout.
+
+\section{Q1: Which Algorithm Should Be Deployed?}
+\subsection{Estimand and experimental assumptions}
+Let $D$ denote day, $G\in\{A,B\}$ the assigned algorithm, and $Y$ conversion.
+The primary estimand is the conversion probability if each policy were applied
+to the \emph{same distribution of requests over the observed 30 days}:
+\[
+\theta_g=\sum_d w_d\mathbb E[Y(g)\mid D=d],\qquad
+w_d=\frac{N_d}{\sum_jN_j},\qquad \Delta=\theta_B-\theta_A.
+\]
+Identification requires exchangeability of the algorithm assignment within
+each day, positive allocation to both algorithms, consistent outcome
+measurement, and no material interference. An operational, non-performance
+reason for unequal traffic does not itself prove exchangeability. User or
+zone imbalance within days cannot be ruled out from these columns.
+
+The selected creative is downstream of the algorithm. Adjusting for it would
+remove part of the algorithm's effect and may introduce selection bias;
+therefore the primary comparison adjusts for day only.
+
+\subsection{Estimator, traffic imbalance, and uncertainty}
+For day $d$ and policy $g$, let $n_{dg}$ and $k_{dg}$ denote impressions and
+conversions. Estimate
+\[
+\widehat\theta_g=\sum_dw_d\frac{k_{dg}}{n_{dg}},\qquad
+\widehat{\operatorname{Var}}(\widehat\Delta)
+=\sum_dw_d^2\left[
+\frac{\widehat p_{dA}(1-\widehat p_{dA})}{n_{dA}}
++\frac{\widehat p_{dB}(1-\widehat p_{dB})}{n_{dB}}\right].
+\]
+This is equivalent to inverse assignment weighting with the observed daily
+allocation probabilities. The notebook verifies the equality, checks overlap,
+reports the pooled comparison, estimates relative lift, and provides a
+day-bootstrap sensitivity check. Equal-day weighting is also reported;
+here every day contains 100,000 requests, so it coincides with request weighting.
+
+\input{q1_table.tex}
+
+The pooled comparison weights each policy by its own exposure across days.
+It mixes the policy effect with changing baseline traffic quality. Day
+standardization removes that particular composition effect. The adjusted
+point estimate slightly favors A, while the uncertainty interval includes
+both signs. Statistical non-significance does not establish equivalence.
+A practical equivalence margin must be chosen before making that claim.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{\QOneFigure}
+\caption{Q1 traffic and conversion diagnostics. Compare policies within the
+same day before aggregating to a common request population.}
+\end{figure}
+
+\subsection{Recommendation}
+Do not deploy B solely because its pooled CVR is larger. On the available
+evidence there is no statistically established revenue winner. Preserve the
+incumbent when continued testing is feasible. If a single policy must be
+chosen immediately with equal costs and a risk-neutral point-estimate rule,
+choose A; its tiny estimated advantage is unresolved statistically. Continue
+randomized allocation with stable logging and a
+predeclared minimum detectable lift, mature attribution window, and stopping
+rule. Repeated users require user-clustered inference; daily aggregates cannot
+recover that dependence. Neither the Bernoulli interval nor 30 resampled days
+guarantees performance under future drift.
+
+\section{Q2: Why Do Estimated and Eventual CVRs Differ?}
+\subsection{Reconstruct the information set at time 6000}
+For impression time $T$, conversion delay $L$, and training cutoff $c=6000$,
+the observable label is
+\[
+Z_c=\mathbf1\{Y=1,\ T+L\le c\},\quad T<c.
+\]
+An impression after the cutoff cannot enter training. A conversion after the
+cutoff cannot yet be a positive label. The notebook uses $T<c$ as its primary
+convention and explicitly checks the inclusive boundary.
+In general,
+\[
+\Pr(Z_c=1\mid T,x)=\Pr(Y=1\mid T,x)
+F_L(c-T\mid Y=1,T,x).
+\]
+The second factor is less than one for immature observations. Fitting
+ordinary Bernoulli labels to $Z_c$ therefore learns observed-to-date CVR,
+not eventual CVR. Different creative-specific delay distributions create
+different attenuation, even when eventual CVRs are similar \cite{chapelle}.
+
+The reconstructed rates round to the assignment's quoted training values
+0.00357 and 0.00446; the all-impression eventual rates round to 0.00770 and
+0.00750. Creative IDs 0 and 1 correspond to the first and second creatives.
+
+\input{q2_table.tex}
+
+\subsection{Separate censoring from cohort composition}
+Let $p_{\mathrm{all}}$ be eventual CVR over all impressions,
+$p_{\mathrm{pre}}$ eventual CVR over impressions available at cutoff, and
+$p_{\mathrm{obs}}$ CVR observable at cutoff over those same impressions.
+The following identity is an exact descriptive decomposition:
+\[
+p_{\mathrm{all}}-p_{\mathrm{obs}}
+=\underbrace{p_{\mathrm{pre}}-p_{\mathrm{obs}}}_{\text{pending conversions in training cohort}}
++\underbrace{p_{\mathrm{all}}-p_{\mathrm{pre}}}_{\text{cohort composition/sampling difference}}.
+\]
+The second term need not imply temporal drift: finite-sample noise can also
+explain it. Likewise, using the final labels to diagnose a training snapshot
+is legitimate retrospectively, but would leak information if used to fit or
+evaluate a model as though it had been available at time 6000.
+
+\input{q2_decomposition.tex}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{\QTwoFigure}
+\caption{Q2 observed delay and maturity diagnostics. Delay curves use eventual
+converters for retrospective diagnosis; their tails were not known at cutoff.}
+\end{figure}
+
+\subsection{Mitigation and limitations}
+The notebook evaluates multiple maturity windows at the cutoff and reports
+retained sample counts and Wilson intervals. Waiting longer reduces label
+contamination but discards recent traffic and increases variance. A window
+chosen using future labels is a retrospective sensitivity analysis, not an
+honest deployment tuning rule. Production windows should be estimated from
+earlier, already mature cohorts and checked by creative and traffic segment.
+
+An alternative fits a delayed-feedback likelihood using exposure age for
+non-converters. It must distinguish no eventual conversion from an event
+that has not yet arrived. Eventual CVR and a long unobserved delay tail cannot
+generally be separately identified from one immature snapshot without
+assumptions or mature external history. A Kaplan--Meier curve alone does not
+make unobserved eventual conversions identifiable. Given the small number of
+positive events here, delay-model complexity should be limited and validated
+chronologically. Late-event backfills, deduplication, and mature calibration
+monitoring are the immediate engineering fixes.
+
+\section{Q3: Estimate Creative CVRs as Accurately as the Data Allow}
+\subsection{Why the two empirical estimates differ}
+With context $X$, the logs estimate
+\[
+\Pr(Y(i)=1\mid A_\pi=i)
+=\int\mu_i(x)\,dP(x\mid A_\pi=i),
+\]
+whereas the desired population CVR is
+$p_i=\int\mu_i(x)\,dP(x)$. A context-aware policy changes which users see each
+creative. Hence two policies may produce very different empirical creative
+CVRs without either estimate being a population CVR. A policy's marginal
+creative frequency is not its conditional action propensity.
+
+\input{q3_empirical.tex}
+
+\subsection{Exploit shared requests without inventing counterfactuals}
+The exported request index is used to join the two logs one-to-one. The
+notebook checks unique IDs, complete matching, and outcome agreement when
+both algorithms choose the same creative. All agreement outcomes match in
+the supplied files. This supports, but does not prove, interpreting the
+simulator as providing stable potential outcomes for a request.
+
+Partition requests by the action pair $(A_A,A_B)\in\{00,01,10,11\}$.
+On 01 and 10, one outcome for each creative is available. On 00, only
+$Y(0)$ is observed; on 11, only $Y(1)$ is observed. Let $O_i$ be the number
+of converted observed outcomes for creative $i$ after deduplicating agreement
+requests, and $M_i$ the number of requests where it remains unobserved.
+For binary stable potential outcomes,
+\[
+\boxed{\quad \frac{O_i}{N}\le p_i^{\mathrm{finite}}\le
+\frac{O_i+M_i}{N}\quad}
+\]
+is a sharp finite-request identification interval. Each endpoint can be
+attained by a permissible assignment of the missing binary outcomes;
+intermediate attainable values lie on the finite-sample grid.
+This interval is not a 95\% confidence interval. Extending to a population
+additionally assumes these requests are representative draws.
+
+\input{q3_bounds.tex}
+
+For a more explicit sensitivity analysis, let $q_{ab}$ be the request fraction
+in stratum $ab$ and $m_{i,ab}$ its creative-$i$ conversion rate. Then
+\begin{align*}
+p_0 &= q_{00}m_{0,00}+q_{01}m_{0,01}+q_{10}m_{0,10}
+      +q_{11}\gamma_0,\\
+p_1 &= q_{11}m_{1,11}+q_{01}m_{1,01}+q_{10}m_{1,10}
+      +q_{00}\gamma_1,
+\end{align*}
+where the missing agreement-stratum means $\gamma_0,\gamma_1$ are each in
+$[0,1]$. The notebook plots a sensitivity grid and the bound endpoints.
+Simply pooling the two logs overweights agreement requests; deduplicating
+removes double counting but does not fix the remaining selection bias.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{\QThreeFigure}
+\caption{Q3 partial identification and sensitivity. Uncertainty about missing
+counterfactuals remains even with a large number of observed requests.}
+\end{figure}
+
+\subsection{What is identified, and what exploration would identify}
+Both policy outcomes are observed for every shared request, so their average
+performance difference is directly estimable. The notebook uses paired
+request-level differences, retaining their covariance, rather than treating
+the logs as independent. This comparison concerns \emph{policies}; it does
+not prove which fixed creative is best for all requests.
+
+An independent exploratory policy selecting each creative with probability
+0.5 makes $A\perp(Y(0),Y(1),X)$. Its within-creative empirical averages are
+consistent estimates of population creative CVRs, with no systematic
+context-selection bias. They would generally differ from the existing
+policy-selected averages. Their numerical values are not available because
+no exploratory log is supplied; they must be compatible with the identification
+analysis under the stated stable-outcome and population assumptions. Equal
+marginal allocation by a context-dependent algorithm would not suffice.
+
+For richer logging, store request features and known nonzero conditional
+propensities. Then use IPS or cross-fitted doubly robust estimation, inspect
+overlap and effective sample size, and keep an untouched exploration sample
+\cite{dudik}. These estimators cannot recover a missing action with zero support.
+
+\section{Q4: CVR Models and Multi-Armed Bandits}
+\subsection{Bandit formulation}
+At request $t$, observe context $X_t$, candidate creatives $\mathcal A_t$,
+and history $H_{t-1}$. Select
+$A_t\sim\pi_t(\cdot\mid X_t,H_{t-1})$ and eventually observe
+$R_t=v_{A_t}Y_t(A_t)$. The contextual pseudo-regret is
+\[
+\mathcal R_T=\sum_{t=1}^T\left[
+\max_{a\in\mathcal A_t}v_a\mu_a(X_t)-v_{A_t}\mu_{A_t}(X_t)\right].
+\]
+There is one action per interaction, but repeated interactions permit
+learning. A non-contextual bandit treats creatives as global arms; a
+contextual bandit personalizes by user and zone. If actions change future
+fatigue or retention, the one-step assumption misses those longer-term effects.
+
+In Beta--Bernoulli Thompson sampling, sample each arm's rate from its
+posterior, select the highest sampled expected reward, and update from
+finalized outcomes. Contextual models share information through features;
+separate Beta distributions per user do not scale. Delayed observations
+must remain pending until finalized or handled by an explicit delay model.
+
+\subsection{Benefits, costs, and a controlled demonstration}
+A supervised CVR model provides calibrated probabilities, flexible features,
+and transfer to new creatives. Greedy serving can entrench selection bias
+and stop learning about alternatives. Bandits deliberately trade current
+reward for information and can adapt online, but exploration costs revenue,
+uncertainty modeling can fail, and infrastructure and evaluation become more
+complex \cite{auer,li}.
+
+The fourth notebook simulates two contexts, two creatives, immediate feedback,
+and stationary probabilities. Context-specific CVRs are $(0.02,0.08)$ and
+$(0.10,0.03)$, with equally likely contexts and equal values. Five policies
+share contexts and latent outcomes within each replicate, but only observe
+their chosen rewards. There are \QFourReplicates{} independent replicates
+with \QFourRequests{} requests each. Replicate-based intervals reflect
+simulation variability, not uncertainty about Tapsell production performance.
+
+\input{q4_table.tex}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{q4_regret.png}
+\caption{Synthetic contextual-bandit experiment. Shading shows replicate-based
+95\% t intervals for mean cumulative pseudo-regret.}
+\end{figure}
+
+The experiment isolates the value of context and exploration. It does not
+establish a universal winner across environments, priors, horizons, or delay
+distributions. Here the contextual greedy learner achieves the lowest mean
+pseudo-regret. Its Beta(1,1)-smoothed means start at 0.5, optimistic relative
+to these low CVRs, encouraging early action switching without an explicit
+exploration floor. Persistent exploration costs additional conversions in
+this easy stationary setting. Different priors, weaker initial coverage, or
+drift could change the comparison; the result supports testing policies
+rather than assuming posterior sampling always improves revenue.
+
+\subsection{Proposed production workflow}
+\begin{enumerate}
+\item Define the billing event, attribution window, mature revenue metric,
+and user-experience constraints jointly with product and engineering.
+\item Implement idempotent impression/event joins, mature label backfills,
+conditional action propensities, candidate sets, and policy versions.
+\item Establish calibrated CVR baselines using chronological validation and
+retain an independent randomized audit bucket.
+\item Evaluate exploration policies offline where support permits, then
+run a guarded randomized canary with rollback criteria and named ownership.
+\item Monitor mature revenue, delay distributions, calibration, request mix,
+overlap, propensity-weight tails, latency, budgets, and user-level effects.
+\end{enumerate}
+
+For large imbalanced datasets, class weighting or oversampling may destroy
+probability calibration. If all positives are retained and negatives are
+independently retained with known probability $s$, a sampled posterior $q$
+can be corrected to $p=sq/(1-q+sq)$, or training can use inverse retention
+weights. This correction depends on that sampling design and must be checked
+on untouched mature traffic. Storage reduction must not discard the data
+needed to reconstruct delayed labels or evaluate alternative policies.
+
+\clearpage
+\appendix
+\section{Reproduce and Inspect the Submission}
+All commands run from the project root. Install \texttt{uv} and a TeX
+distribution providing \texttt{pdflatex}; Python 3.12 is provisioned by
+\texttt{uv}. The lockfile fixes package versions.
+\begin{verbatim}
+python -m uv sync --locked
+python -m uv run python scripts/run_project.py all
+python -m uv run ruff check .
+python -m uv run ruff format --check .
+python -m uv run pre-commit install
+python -m uv run jupyter lab
+\end{verbatim}
+The \texttt{all} command regenerates each notebook from its paired percent-format
+Python source, executes it in a fresh kernel, checks retained outputs and
+source consistency, renders report tables from JSON artifacts, and compiles
+LaTeX in three passes. Individual actions are \texttt{execute}, \texttt{validate}, and
+\texttt{report}. A \texttt{build} action converts sources without execution
+and clears existing outputs; use \texttt{execute} to restore the submitted state.
+
+{\small
+\begin{tabular}{@{}p{0.50\linewidth}p{0.46\linewidth}@{}}
+\toprule
+Location & Contents\\
+\midrule
+\texttt{notebooks/01\_ab\_test.ipynb} & Q1: daily standardization and deployment decision\\
+\texttt{notebooks/02\_delayed\_feedback.ipynb} & Q2: cutoff reconstruction and label maturity\\
+\texttt{notebooks/03\_selection\_bias.ipynb} & Q3: paired logs and partial identification\\
+\texttt{notebooks/04\_contextual\_bandits.ipynb} & Optional Q4: formulation and synthetic experiment\\
+\texttt{notebooks/*.py} & Reviewable paired notebook sources\\
+\texttt{artifacts/} & Numeric summaries, figures, execution provenance\\
+\texttt{report/report.tex} & This report's editable LaTeX source\\
+\texttt{uv.lock} & Exact resolved Python dependencies\\
+\bottomrule
+\end{tabular}
+}
+
+Each notebook also supports Jupyter's \emph{Restart Kernel and Run All} from
+either the project directory or the notebook directory. It imports no local
+project module and reads only its required supplied datasets; Q4 generates
+its own clearly labeled simulation. All functions have type annotations.
+Ruff checks both source and notebook code, and the installed pre-commit hook
+runs lint fixes and formatting on changed supported files. Git is initialized
+on branch \texttt{main}; committing is left as an explicit author decision.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{chapelle} O. Chapelle (2014).
+Modeling Delayed Feedback in Display Advertising.
+\emph{KDD}. \href{https://doi.org/10.1145/2623330.2623634}{doi:10.1145/2623330.2623634}.
+\bibitem{auer} P. Auer, N. Cesa-Bianchi, and P. Fischer (2002).
+Finite-time Analysis of the Multiarmed Bandit Problem.
+\emph{Machine Learning}, 47, 235--256.
+\href{https://doi.org/10.1023/A:1013689704352}{doi:10.1023/A:1013689704352}.
+\bibitem{li} L. Li, W. Chu, J. Langford, and R. E. Schapire (2010).
+A Contextual-Bandit Approach to Personalized News Article Recommendation.
+\emph{WWW}. \href{https://doi.org/10.1145/1772690.1772758}{doi:10.1145/1772690.1772758}.
+\bibitem{dudik} M. Dudik, J. Langford, and L. Li (2011).
+Doubly Robust Policy Evaluation and Learning.
+\emph{ICML}. \url{https://arxiv.org/abs/1103.4601}.
+\end{thebibliography}
+\end{document}
