@@ -1,0 +1,68 @@
+{
+  "synthetic": true,
+  "seed": 20251119,
+  "requests_per_replicate": 12000,
+  "replicates": 30,
+  "true_cvr": [
+    [
+      0.02,
+      0.08
+    ],
+    [
+      0.1,
+      0.03
+    ]
+  ],
+  "policies": [
+    {
+      "policy": "Uniform random",
+      "mean_cvr": 0.05761666666666666,
+      "se_cvr": 0.00040863133234331087,
+      "mean_regret": 389.6713333333334,
+      "se_regret": 0.5837019656248617,
+      "cvr_ci_low": 0.056780921753053944,
+      "cvr_ci_high": 0.05845241158027938
+    },
+    {
+      "policy": "Contextual greedy",
+      "mean_cvr": 0.08943055555555555,
+      "se_cvr": 0.0005593322301062134,
+      "mean_regret": 5.517333333333334,
+      "se_regret": 1.3370648015428812,
+      "cvr_ci_low": 0.08828659269874213,
+      "cvr_ci_high": 0.09057451841236898
+    },
+    {
+      "policy": "Contextual epsilon-greedy",
+      "mean_cvr": 0.08623611111111111,
+      "se_cvr": 0.0005520206023542819,
+      "mean_regret": 43.27633333333333,
+      "se_regret": 0.9090440201944796,
+      "cvr_ci_low": 0.08510710221210818,
+      "cvr_ci_high": 0.08736512001011404
+    },
+    {
+      "policy": "Global Thompson",
+      "mean_cvr": 0.05795555555555555,
+      "se_cvr": 0.0003545168616493432,
+      "mean_regret": 376.514,
+      "se_regret": 2.4233353381072846,
+      "cvr_ci_low": 0.057230487161474455,
+      "cvr_ci_high": 0.05868062394963665
+    },
+    {
+      "policy": "Contextual Thompson",
+      "mean_cvr": 0.08837777777777779,
+      "se_cvr": 0.0005389481343583161,
+      "mean_regret": 16.920333333333335,
+      "se_regret": 0.9479038560458087,
+      "cvr_ci_low": 0.08727550507781605,
+      "cvr_ci_high": 0.08948005047773953
+    }
+  ],
+  "paired_thompson_minus_greedy": {
+    "estimate": -0.0010527777777777775,
+    "ci_low": -0.0012716658581288852,
+    "ci_high": -0.0008338896974266697
+  }
+}
