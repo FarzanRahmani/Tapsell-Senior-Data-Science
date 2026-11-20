@@ -1,0 +1,36 @@
+[project]
+name = "tapsell-senior-data-science"
+version = "0.1.0"
+description = "Reproducible analyses of advertising experiments, delayed feedback, and creative selection"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "ipykernel>=6.29",
+    "jupyterlab>=4.3",
+    "jupytext>=1.16",
+    "matplotlib>=3.9",
+    "nbclient>=0.10",
+    "nbformat>=5.10",
+    "numpy>=2.1",
+    "pandas>=2.2",
+    "scikit-learn>=1.5",
+    "scipy>=1.14",
+]
+
+[dependency-groups]
+dev = ["pre-commit>=4.0", "ruff>=0.9"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+extend-include = ["*.ipynb"]
+exclude = [".venv", ".ipynb_checkpoints"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ANN", "W605"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"notebooks/*" = ["E402"]
+
+[tool.jupytext]
+formats = "ipynb,py:percent"

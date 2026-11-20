@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+.ruff_cache/
+.ipynb_checkpoints/
+.kilo/
+.vscode/
+task_review/
+*.zip
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc
+report/*.fls
+report/*.fdb_latexmk
+report/*.synctex.gz
+artifacts/.cache/
